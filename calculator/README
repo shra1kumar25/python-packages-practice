@@ -1,0 +1,86 @@
+## Code Quality, Security & Testing
+
+### 1. Tools Implemented
+
+| Tool | Purpose | Command | Result |
+|---|---|---|---|
+| mypy | Static type checking | `mypy calculator/` | No issues in 5 source files |
+| Bandit | Python security scanning | `bandit -r calculator/ -ll` | No issues identified |
+| pip-audit | Dependency vulnerability scanning | `pip-audit` | No known vulnerabilities found in audited dependencies |
+| Black | Automatic code formatting | `black calculator/` | All files formatted |
+| Pylint | Code quality and linting | `pylint calculator/` | 10/10 |
+| pytest | Automated unit testing | `python -m pytest -v` | 5 passed |
+
+### 2. Concepts Implemented
+
+**mypy – Static Type Checking**
+- Added Python type annotations.
+- Validated function parameter and return types.
+- Identified incompatible type usage before runtime.
+
+**Bandit – Security Scanning**
+- Scanned Python source code for common security issues.
+- Tested detection of hardcoded passwords.
+- Removed the temporary security demonstration file after testing.
+
+**pip-audit – Dependency Security**
+- Audited installed Python dependencies.
+- Identified outdated vulnerable pip versions.
+- Upgraded pip and reran the security audit.
+
+**Black – Code Formatting**
+- Standardized indentation and formatting.
+- Automatically reformatted calculator modules.
+- Verified formatting using `black --check calculator/`.
+
+**Pylint – Code Quality**
+- Identified missing module and function docstrings.
+- Added documentation to all calculator modules.
+- Improved code quality score from 3.57/10 to 10/10.
+
+**pytest – Unit Testing**
+- Executed automated tests for all calculator operations.
+- Validated division-by-zero exception handling.
+- Achieved 100% passing tests in the current test suite.
+
+### 3. Final Test Output
+
+```text
+tests/test_calculator.py::test_addition PASSED
+tests/test_calculator.py::test_subtraction PASSED
+tests/test_calculator.py::test_multiplication PASSED
+tests/test_calculator.py::test_division PASSED
+tests/test_calculator.py::test_division_by_zero PASSED
+
+5 passed
+```
+
+### 4. Development Environment
+
+- Python: 3.14.4
+- Virtual environment: venv
+- Package management: pip
+- Testing: pytest 9.2.0
+- Package installation: Editable local installation
+- Version control: Git and GitHub
+
+### 5. GitHub Update
+
+- Improved calculator module documentation.
+- Added function type annotations.
+- Improved division exception handling.
+- Applied formatting and code-quality checks.
+- Committed and pushed changes to GitHub.
+
+Repository: https://github.com/shra1kumar25/python-packages-practice
+
+### 6. Key Learning Outcomes
+
+- Static analysis versus runtime testing.
+- Python type hints and annotations.
+- Secure coding practices.
+- Dependency vulnerability auditing.
+- Code formatting and linting.
+- Automated unit testing.
+- Virtual environment management.
+- Git commit, rebase and push workflows.
