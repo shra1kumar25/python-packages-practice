@@ -1,2 +1,6 @@
-def multiply(a, b):
+"""Multiplication operations for the calculator."""
+
+
+def multiply(a: float, b: float) -> float:
+    """Return the product of two numbers."""
     return a * b
