@@ -1,29 +1,19 @@
-# Python Calculator Package
+# Python Packages Practice – Reusable Calculator Package
 
-A reusable Python calculator package built using modular programming and Python packaging principles. It supports addition, subtraction, multiplication, and division, with exception handling and automated testing using Pytest.
+### Objective
 
-**GitHub Repository:** https://github.com/shra1kumar25/python-packages-practice
+Build a reusable Python calculator package that can be imported into multiple applications.
 
----
-
-## 1. Project Overview
-
-This project demonstrates how to develop a reusable Python package and integrate it into Python applications.
-
-The calculator operations are separated into individual modules, making the package modular, maintainable, reusable, and easy to extend.
-
-### Key Features
-
+The package supports:
 - Addition
 - Subtraction
 - Multiplication
 - Division
-- Division-by-zero exception handling
-- Reusable Python package
-- Package installation using pip
-- Editable package installation
-- Automated testing using Pytest
-- Git and GitHub version control
+- Integer and float validation
+- Boolean and invalid-input rejection
+- Exception handling
+- Unit testing
+- Package installation and reuse across applications
 
 ---
 
@@ -31,20 +21,24 @@ The calculator operations are separated into individual modules, making the pack
 
 | Technology | Purpose |
 |---|---|
-| Python 3 | Core programming language |
-| Python Modules | Separate calculator operations |
-| Python Packages | Reusable code organization |
-| pip | Package installation |
-| setuptools | Package building |
-| pyproject.toml | Package configuration |
-| Pytest | Automated testing |
-| Git | Version control |
-| GitHub | Source code hosting |
-| Virtual Environment | Dependency isolation |
+| Python | Core programming language |
+| Python modules | Separate calculator operations |
+| Python packages | Organize reusable modules |
+| `__init__.py` | Expose package functions |
+| Setuptools | Package configuration and building |
+| `pyproject.toml` | Modern Python package configuration |
+| pip | Install the reusable package |
+| Pytest | Automated unit testing |
+| Black | Code formatting |
+| Pylint | Code quality and linting |
+| Mypy | Static type checking |
+| Bandit | Python security scanning |
+| pip-audit | Dependency vulnerability auditing |
+| Git and GitHub | Version control and source-code hosting |
 
 ---
 
-## 3. Project Architecture
+## 3. Project Structure
 
 ```text
 python-packages-practice/
@@ -65,174 +59,279 @@ python-packages-practice/
 ├── main.py
 ├── pyproject.toml
 ├── requirements.txt
+├── README.md
 └── .gitignore
 ```
 
-### Directory Explanation
+### Folder and file responsibilities
 
-- `calculator/`: Contains the reusable calculator package.
-- `addition.py`: Addition implementation.
-- `subtraction.py`: Subtraction implementation.
-- `multiplication.py`: Multiplication implementation.
-- `division.py`: Division and exception handling.
-- `__init__.py`: Exposes functions from the package.
-- `tests/`: Contains automated test cases.
-- `test_calculator.py`: Tests all four operations and division-by-zero handling.
-- `main.py`: Demonstrates calculator functionality.
-- `second_app/`: Contains a separate application example.
-- `pyproject.toml`: Defines package build configuration.
-- `requirements.txt`: Lists project testing dependencies.
-- `.gitignore`: Excludes virtual environments and generated files.
+| File | Responsibility |
+|---|---|
+| `calculator/` | Contains the reusable calculator package |
+| `__init__.py` | Exposes calculator functions |
+| `addition.py` | Addition implementation |
+| `subtraction.py` | Subtraction implementation |
+| `multiplication.py` | Multiplication implementation |
+| `division.py` | Division and zero-division handling |
+| `tests/` | Automated test cases |
+| `test_calculator.py` | Tests calculator operations and validation |
+| `main.py` | Main application demonstrating package usage |
+| `second_app/` | Demonstrates reuse from another application |
+| `pyproject.toml` | Package metadata and build configuration |
+| `requirements.txt` | Development/testing dependencies |
+| `README.md` | Project documentation |
 
 ---
 
-## 4. Implementation Details
+## 4. Python Modules and Packages
 
-### 4.1 Addition
+### What is a Python module?
 
-File: `calculator/addition.py`
+A Python module is a `.py` file containing reusable functions, classes, or variables.
+
+Examples:
+- `addition.py`
+- `subtraction.py`
+- `multiplication.py`
+- `division.py`
+
+### What is a Python package?
+
+A Python package is a collection of related Python modules organized in a directory.
+
+The `calculator` directory groups the four mathematical operation modules into one reusable package.
+
+### Why use packages?
+
+- Code reusability
+- Better organization
+- Separation of responsibilities
+- Easier maintenance
+- Easier testing
+- Reuse across multiple applications
+
+---
+
+## 5. Calculator Package Implementation
+
+### 5.1 Addition – `calculator/addition.py`
 
 ```python
-def add(a, b):
+def add(a: float, b: float) -> float:
+    """Return the sum of two numbers."""
+
+    if isinstance(a, bool) or isinstance(b, bool):
+        raise TypeError("Boolean values are not allowed")
+
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise TypeError("Inputs must be integers or floats")
+
     return a + b
 ```
 
-Example:
+**Concepts implemented:**
+- Function definition
+- Type hints
+- `isinstance()` validation
+- Boolean rejection
+- `TypeError` exception
+- Arithmetic operation
+
+### 5.2 Subtraction – `calculator/subtraction.py`
 
 ```python
-add(10, 20)
-```
+def sub(a: float, b: float) -> float:
+    """Return the difference between two numbers."""
 
-Output:
+    if isinstance(a, bool) or isinstance(b, bool):
+        raise TypeError("Boolean values are not allowed")
 
-```text
-30
-```
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise TypeError("Inputs must be integers or floats")
 
-### 4.2 Subtraction
-
-File: `calculator/subtraction.py`
-
-```python
-def sub(a, b):
     return a - b
 ```
 
-Example:
+### 5.3 Multiplication – `calculator/multiplication.py`
 
 ```python
-sub(20, 10)
-```
+def multiply(a: float, b: float) -> float:
+    """Return the product of two numbers."""
 
-Output:
+    if isinstance(a, bool) or isinstance(b, bool):
+        raise TypeError("Boolean values are not allowed")
 
-```text
-10
-```
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise TypeError("Inputs must be integers or floats")
 
-### 4.3 Multiplication
-
-File: `calculator/multiplication.py`
-
-```python
-def multiply(a, b):
     return a * b
 ```
 
-Example:
+### 5.4 Division – `calculator/division.py`
 
 ```python
-multiply(10, 20)
-```
+def divide(a: float, b: float) -> float:
+    """Return the quotient of two numbers."""
 
-Output:
+    if isinstance(a, bool) or isinstance(b, bool):
+        raise TypeError("Boolean values are not allowed")
 
-```text
-200
-```
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise TypeError("Inputs must be integers or floats")
 
-### 4.4 Division and Exception Handling
-
-File: `calculator/division.py`
-
-```python
-def divide(a, b):
     if b == 0:
         raise ZeroDivisionError("Cannot divide by zero")
 
     return a / b
 ```
 
-Example:
-
-```python
-divide(20, 5)
-```
-
-Output:
-
-```text
-4.0
-```
-
-Division by zero:
-
-```python
-divide(10, 0)
-```
-
-Output:
-
-```text
-ZeroDivisionError: Cannot divide by zero
-```
-
-**Concept:** Exception handling prevents invalid division and raises a meaningful Python exception.
+**Important:** Input validation happens before the calculation. Division additionally checks for a zero divisor.
 
 ---
 
-## 5. Package Initialization
+## 6. Package Initialization – `calculator/__init__.py`
 
-File: `calculator/__init__.py`
+The `__init__.py` file exposes all calculator functions.
 
 ```python
+"""Reusable calculator package."""
+
 from .addition import add
 from .subtraction import sub
 from .multiplication import multiply
 from .division import divide
 ```
 
-This makes the calculator functions available directly through the package.
-
-Instead of importing each module separately:
+This allows the application to import functions directly:
 
 ```python
 from calculator import add, sub, multiply, divide
 ```
 
-**Concepts:**
-- Python packages
-- Module imports
-- Relative imports
-- Package initialization
-- Code reusability
+Instead of importing each function from its individual module.
 
 ---
 
-## 6. Main Application
+## 7. Data Type Validation
 
-File: `main.py`
+Implemented validation using Python's `isinstance()` function.
+
+### Ten Python data types practiced
+
+| Data type | Python example | Type |
+|---|---|---|
+| Integer | `10` | `int` |
+| Float | `10.5` | `float` |
+| String | `"Python"` | `str` |
+| Boolean | `True` | `bool` |
+| List | `[1, 2, 3]` | `list` |
+| Tuple | `(1, 2, 3)` | `tuple` |
+| Set | `{1, 2, 3}` | `set` |
+| Dictionary | `{"name": "John"}` | `dict` |
+| Complex | `2 + 3j` | `complex` |
+| None | `None` | `NoneType` |
+
+### Why use `isinstance()`?
+
+It checks whether a value belongs to a specified type or class.
+
+Example:
+
+```python
+value = 100
+
+if isinstance(value, int):
+    print("Integer value")
+```
+
+Output:
+
+```text
+Integer value
+```
+
+### Important Python behavior
+
+In Python, `bool` is a subclass of `int`.
+
+Therefore:
+
+```python
+isinstance(True, int)
+```
+
+Returns:
+
+```text
+True
+```
+
+That is why the calculator explicitly rejects Boolean values before accepting integers and floats.
+
+---
+
+## 8. Input Validation and Exception Handling
+
+### Accepted inputs
+
+- Integer values
+- Floating-point values
+
+### Rejected inputs
+
+- Boolean values
+- Strings
+- Lists
+- Tuples
+- Dictionaries
+- Other unsupported types
+
+### Exception handling
+
+| Exception | When it occurs |
+|---|---|
+| `TypeError` | Invalid input type or Boolean input |
+| `ZeroDivisionError` | Dividing by zero |
+
+Example:
+
+```python
+try:
+    print(divide(100, 0))
+
+except ZeroDivisionError as error:
+    print("Math error:", error)
+
+except TypeError as error:
+    print("Input error:", error)
+```
+
+Output:
+
+```text
+Math error: Cannot divide by zero
+```
+
+The calculator raises exceptions so that the calling application can decide how to handle errors.
+
+---
+
+## 9. Main Application – `main.py`
+
+The main application imports the reusable calculator package.
+
+Example usage:
 
 ```python
 from calculator import add, sub, multiply, divide
 
 print("Addition:", add(100, 200))
 print("Subtraction:", sub(200, 100))
-print("Multiplication:", multiply(10, 20))
+print("Multiplication:", multiply(20, 10))
 print("Division:", divide(100, 20))
 ```
 
-### Application Output
+### Output
 
 ```text
 Addition: 300
@@ -241,276 +340,267 @@ Multiplication: 200
 Division: 5.0
 ```
 
----
-
-## 7. Python Package Configuration
-
-File: `pyproject.toml`
-
-This file defines the project's Python packaging and build configuration.
-
-It uses setuptools as the build backend.
-
-The package distribution name is `my-calculator`, while the importable Python package name is `calculator`.
+The application can reuse the calculator functions without rewriting their logic.
 
 ---
 
-## 8. Virtual Environment
+## 10. Reusing the Package in Another Application
 
-A virtual environment isolates project dependencies.
+A separate application was created to demonstrate package reuse.
 
-Create:
+**Client project:** `~/calculator-client`
 
-```bash
-python -m venv venv
+The `my-calculator` package was installed in the client's virtual environment.
+
+Example import:
+
+```python
+from calculator.addition import add
+
+print("Second App Addition:", add(100, 200))
 ```
 
-Activate on Ubuntu/WSL:
+Output:
 
-```bash
-source venv/bin/activate
+```text
+Second App Addition: 300
 ```
 
-Deactivate:
+### What was demonstrated?
 
-```bash
-deactivate
-```
+1. Created a reusable calculator package.
+2. Configured package metadata.
+3. Installed the package using pip.
+4. Used the package from a separate application.
+5. Verified that the same function worked in another virtual environment.
 
-**Concept:** Dependency isolation prevents conflicts between different Python projects.
+This demonstrates package reuse rather than copying source code between applications.
 
 ---
 
-## 9. Package Installation
+## 11. Package Configuration – `pyproject.toml`
 
-Install the local package:
+The package was configured using Setuptools.
 
-```bash
-python -m pip install .
+```toml
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my-calculator"
+version = "1.0.0"
+description = "My reusable calculator package"
+
+[tool.setuptools]
+packages = ["calculator"]
 ```
 
-Install in editable mode:
+### Explanation
 
-```bash
-python -m pip install -e .
-```
-
-Editable installation allows changes to the local package source to be reflected without reinstalling it.
-
-Verify the package:
-
-```bash
-python -m pip show my-calculator
-```
+| Configuration | Purpose |
+|---|---|
+| `[build-system]` | Defines the package build system |
+| `setuptools` | Builds the Python package |
+| `name` | Package name |
+| `version` | Package version |
+| `description` | Package description |
+| `packages` | Specifies the package directory |
 
 ---
 
-## 10. Dependency Management
+## 12. Dependencies – `requirements.txt`
 
-File: `requirements.txt`
+The project includes:
 
 ```text
 pytest
 ```
 
-Install dependencies:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-**Concept:** Dependency management makes it easier to reproduce the testing environment.
+Pytest is used to execute automated tests.
 
 ---
 
-## 11. Automated Testing Using Pytest
+## 13. Unit Testing – Pytest
 
-File: `tests/test_calculator.py`
-
-```python
-import pytest
-
-from calculator import add, sub, multiply, divide
-
-
-def test_addition():
-    assert add(10, 20) == 30
-
-
-def test_subtraction():
-    assert sub(20, 10) == 10
-
-
-def test_multiplication():
-    assert multiply(10, 20) == 200
-
-
-def test_division():
-    assert divide(20, 5) == 4
-
-
-def test_division_by_zero():
-    with pytest.raises(ZeroDivisionError):
-        divide(10, 0)
-```
-
-### Run Tests
-
-```bash
-python -m pytest tests/ -v
-```
-
-### Actual Test Result
+Test file:
 
 ```text
-5 passed in 0.04s
+tests/test_calculator.py
 ```
 
-### Test Coverage
+The calculator package was tested using Pytest.
 
-| Test | Expected Result | Status |
-|---|---|---|
-| Addition | 30 | Passed |
-| Subtraction | 10 | Passed |
-| Multiplication | 200 | Passed |
-| Division | 4 | Passed |
-| Division by zero | ZeroDivisionError | Passed |
+### Test coverage areas
 
-**Concepts:**
-- Unit testing
-- Assertions
-- Test functions
-- Exception testing
-- Automated validation
-- Pytest
+- Addition
+- Subtraction
+- Multiplication
+- Division
+- Valid numeric inputs
+- Invalid input types
+- Boolean rejection
+- Division-by-zero handling
+
+### Command executed
+
+```bash
+python -m pytest -v
+```
+
+### Verified result
+
+```text
+10 passed in 0.03s
+```
+
+<text>All 10 tests passed successfully in the latest test run.</text>
 
 ---
 
-## 12. Git and GitHub Integration
+## 14. Code Quality and Security Auditing
 
-The project was initialized as a Git repository and pushed to GitHub.
+The project also practiced Python quality and security tools.
 
-### Commands Used
+| Tool | Implementation | Verified result |
+|---|---|---|
+| Black | Code formatting | Formatted 5 files |
+| Pylint | Code quality analysis | Improved from 3.57/10 to 10.00/10 |
+| Mypy | Static type checking | Passed for 5 files |
+| Bandit | Python security scanning | Passed |
+| pip-audit | Dependency vulnerability audit | No known vulnerabilities reported; local package skipped |
 
-Initialize Git:
+### Why these tools?
+
+- **Black:** Maintains consistent code formatting.
+- **Pylint:** Identifies code-quality issues and suggests improvements.
+- **Mypy:** Checks type annotations and catches type-related issues.
+- **Bandit:** Scans Python code for common security problems.
+- **pip-audit:** Checks installed dependencies for known vulnerabilities.
+
+---
+
+## 15. Git and GitHub Workflow
+
+Repository:
+
+https://github.com/shra1kumar25/python-packages-practice
+
+### Commands practiced
+
+Initialize or verify Git:
 
 ```bash
 git init
-```
-
-Stage files:
-
-```bash
-git add .
-```
-
-Check staged changes:
-
-```bash
 git status
 ```
 
-Validate whitespace:
+Review changes:
 
 ```bash
-git diff --cached --check
+git diff
+```
+
+Run tests:
+
+```bash
+python -m pytest -v
+```
+
+Stage selected files:
+
+```bash
+git add calculator/addition.py calculator/division.py calculator/multiplication.py calculator/subtraction.py main.py tests/test_calculator.py
 ```
 
 Commit changes:
 
 ```bash
-git commit -m "Add division and automated tests to calculator package"
+git commit -m "Add numeric input validation and calculator tests"
 ```
 
-Connect GitHub:
+Push changes:
 
 ```bash
-git branch -M main
-git remote add origin https://github.com/shra1kumar25/python-packages-practice.git
+git push origin main
 ```
 
-Push:
+### Git synchronization issue and resolution
+
+The initial push was rejected because GitHub contained newer commits.
+
+Error:
+
+```text
+[rejected] main -> main (fetch first)
+```
+
+Resolved by using:
 
 ```bash
-git push -u origin main
+git pull --rebase origin main
 ```
 
-**GitHub Repository:**
+Verified result:
 
-https://github.com/shra1kumar25/python-packages-practice
+```text
+Successfully rebased and updated refs/heads/main.
+```
+
+The local commit was preserved and rebased on top of the remote branch. The subsequent push must be verified separately.
+
+### Latest local commit
+
+```text
+a9f7251
+Add numeric input validation and calculator tests
+```
 
 ---
 
-## 13. Important Python Concepts Learned
+## 16. Important Python Concepts Learned
 
-| Concept | Implementation |
+| Concept | Practical implementation |
 |---|---|
-| Functions | Calculator operations |
-| Modules | Individual operation files |
-| Packages | Calculator directory |
-| Relative Imports | Package initialization |
-| Exception Handling | Division by zero |
-| Package Configuration | pyproject.toml |
-| Package Installation | pip |
-| Editable Installation | pip install -e . |
-| Virtual Environment | venv |
-| Dependency Management | requirements.txt |
-| Unit Testing | Pytest |
-| Assertions | Expected vs actual results |
-| Version Control | Git |
-| Remote Repository | GitHub |
+| Modules | Separate `.py` files for calculator operations |
+| Packages | Grouped modules under `calculator` |
+| Imports | Imported functions into applications |
+| `__init__.py` | Exposed package functions |
+| Functions | Implemented four arithmetic operations |
+| Type hints | Used function parameter and return annotations |
+| `isinstance()` | Validated Python data types |
+| Boolean handling | Explicitly rejected Boolean inputs |
+| Exception handling | Used `TypeError` and `ZeroDivisionError` |
+| Package metadata | Configured `pyproject.toml` |
+| Setuptools | Configured package building |
+| pip | Installed and reused the package |
+| Virtual environments | Isolated package installations |
+| Pytest | Automated unit testing |
+| Code quality | Black and Pylint |
+| Static analysis | Mypy |
+| Security scanning | Bandit and pip-audit |
+| Git | Version control and commits |
+| GitHub | Remote repository synchronization |
 
 ---
 
-## 14. Current Project Status
+## 17. Project Achievements
 
-| Implementation | Status |
-|---|---|
-| Addition | Completed |
-| Subtraction | Completed |
-| Multiplication | Completed |
-| Division | Completed |
-| Exception Handling | Completed |
-| Package Initialization | Completed |
-| Package Installation | Completed |
-| Editable Installation | Completed |
-| Pytest Integration | Completed |
-| Five Automated Tests | Passed |
-| Dependency Management | Completed |
-| Git Initialization | Completed |
-| GitHub Push | Completed |
-| GitHub Actions CI | Not implemented |
+- Created a reusable Python calculator package.
+- Organized four arithmetic operations into separate modules.
+- Implemented package-level imports using `__init__.py`.
+- Added integer and float input validation.
+- Rejected Boolean and unsupported input types.
+- Implemented division-by-zero exception handling.
+- Practiced validation across 10 Python data types.
+- Configured package metadata using Setuptools.
+- Installed and reused the package in a separate application.
+- Executed automated tests with 10 passing tests.
+- Performed formatting, linting, static analysis, and security audits.
+- Managed source code using Git and GitHub.
 
----
+## 18. Final Project Summary
 
-## 15. What This Project Demonstrates
+Built and tested a reusable Python calculator package with four arithmetic modules, numeric input validation, Boolean rejection, exception handling, package configuration, and Pytest coverage. Installed and reused the package in a separate application and practiced Python code quality, static analysis, security auditing, and GitHub version control.
 
-This project demonstrates practical knowledge of:
-
-1. Building reusable Python packages.
-2. Organizing code using modules and packages.
-3. Handling exceptions in Python.
-4. Installing and managing local Python packages.
-5. Creating isolated Python environments.
-6. Writing automated unit tests.
-7. Managing dependencies.
-8. Maintaining source code using Git and GitHub.
-
----
-
-## 16. Future Enhancements
-
-- Add GitHub Actions for automated testing.
-- Add more calculator operations such as modulus and power.
-- Add interactive command-line input.
-- Add additional test cases for edge conditions.
-- Publish the package to PyPI.
-- Add package versioning and release management.
-
----
-
-**Project:** Python Calculator Package  
-**Language:** Python  
-**Testing:** Pytest  
-**Version Control:** Git and GitHub  
-**Repository:** https://github.com/shra1kumar25/python-packages-practice
+**Core outcome:** Learned how to develop, configure, test, install, and reuse a Python package across multiple applications.
