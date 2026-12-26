@@ -22,3 +22,28 @@ def test_division():
 def test_division_by_zero():
     with pytest.raises(ZeroDivisionError):
         divide(10, 0)
+
+
+def test_addition_invalid_type():
+    with pytest.raises(TypeError):
+        add("10", 20)
+
+
+def test_subtraction_invalid_type():
+    with pytest.raises(TypeError):
+        sub("20", 10)
+
+
+def test_multiplication_invalid_type():
+    with pytest.raises(TypeError):
+        multiply("10", 5)
+
+
+def test_division_invalid_type():
+    with pytest.raises(TypeError):
+        divide("20", 5)
+
+
+def test_boolean_validation():
+    with pytest.raises(TypeError):
+        add(True, 10)
